@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no">
+<title>CYBER-X // ULTIMATE COMMAND DECK</title>
+<style>
+:root{--c:#66eaff;--g:#69ffbb;--b:#080d16}*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#02040a;color:#c9f8ff;font-family:Consolas,Monaco,monospace}
+#scene{position:relative;width:100%;height:100%;overflow:hidden;background:radial-gradient(ellipse at 50% 70%,#102139 0,#050a13 38%,#010207 78%)}
+#stars{position:absolute;inset:0;background-image:radial-gradient(#9befff 1px,transparent 1.5px);background-size:73px 61px;opacity:.2;animation:drift 18s linear infinite}
+@keyframes drift{to{background-position:146px 122px}}
+.scan{position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0 3px,#9befff08 4px);z-index:10}
+#matrix{position:absolute;inset:0;width:100%;height:100%;z-index:1;opacity:.22;pointer-events:none;transition:opacity .5s}#matrix.off{opacity:0}
+#intro{position:absolute;inset:0;display:grid;place-items:center;z-index:5;transition:opacity 1s;pointer-events:none}
+#intro .mark{text-align:center;letter-spacing:.5em;color:#e9fbff;text-shadow:0 0 15px #48dfff,0 0 45px #168cff;font-size:clamp(20px,5vw,46px);animation:mark 2.8s ease both}
+#intro small{display:block;margin-top:18px;font-size:10px;letter-spacing:.32em;color:#63b9d1}
+@keyframes mark{0%{opacity:0;filter:blur(12px);transform:scale(.75)}45%{opacity:1;filter:blur(0);transform:scale(1.05)}100%{opacity:1;transform:scale(1)}}
+#beam{position:absolute;left:0;right:0;top:50%;height:1px;background:linear-gradient(90deg,transparent,#52dfff,white,#52dfff,transparent);box-shadow:0 0 25px 5px #159bff;opacity:0;animation:beam 2s 1.4s forwards}
+@keyframes beam{0%{opacity:0;transform:scaleX(0)}40%{opacity:1;transform:scaleX(1)}100%{opacity:0;transform:scaleX(1)}}
+#boot{position:absolute;top:5%;left:5%;width:min(440px,88%);font-size:clamp(9px,1.8vw,13px);line-height:1.65;color:#7ce6ff;text-shadow:0 0 8px #167dff;z-index:4}
+#boot div{opacity:0;transition:opacity .25s ease}
+#deck{position:absolute;width:min(1180px,94vw);height:min(690px,84vh);left:50%;top:52%;transform:translate(-50%,-50%) perspective(1100px) rotateX(27deg) rotateY(-12deg) scale(.22) translateY(65%);opacity:0;transform-origin:50% 55%;border:1px solid #50dfffa8;background:#050a12;box-shadow:0 0 25px #0aa7ff55,0 0 100px #0876d955,inset 0 0 35px #0b3152;display:grid;grid-template-columns:20% 1fr 22%;grid-template-rows:1fr 125px 35px;gap:7px;padding:9px;z-index:3;transition:transform 3.2s cubic-bezier(.16,.82,.18,1),opacity 1.4s}
+#deck.show{opacity:1;transform:translate(-50%,-50%) perspective(1100px) rotateX(0) rotateY(0) scale(1);animation:cinemaSettle 4s cubic-bezier(.16,.82,.18,1) both}
+@keyframes cinemaSettle{0%{filter:brightness(.2) blur(8px)}35%{filter:brightness(1.7) blur(0)}60%{filter:brightness(.75)}100%{filter:brightness(1)}}
+#scene.cameraMove #stars{animation:drift 18s linear infinite,parallax 8s ease-in-out infinite alternate}
+@keyframes parallax{to{transform:scale(1.12) translate3d(-1.5%,1%,0)}}
+
+#deck .panel{opacity:0;transform:translateY(22px) rotateX(8deg);transition:opacity .9s ease,transform 1.1s cubic-bezier(.2,.8,.2,1)}
+#deck.show .panel{opacity:1;transform:translateY(0) rotateX(0)}
+#deck.show #terminal{transition-delay:.35s}
+#deck.show #right{transition-delay:.65s}
+#deck.show #keyboard{transition-delay:.95s}
+#deck.show #foot{transition-delay:1.2s}
+.termhead:after{content:'▋';margin-left:7px;animation:blink .8s steps(2) infinite;color:#72ffd1}
+@keyframes blink{50%{opacity:0}}
+
+.panel{border:1px solid #235c76;background:linear-gradient(145deg,#0b1725,#03070d);padding:9px;min-width:0;overflow:hidden;box-shadow:inset 0 0 18px #0a6e9a22}
+.h{font-size:10px;letter-spacing:.18em;color:#67eaff;border-bottom:1px solid #28617a;padding-bottom:7px;margin-bottom:8px}
+.metric{font-size:9px;color:#75aabb;margin:10px 0}.bar{height:4px;background:#122d3b;margin-top:4px}.bar i{display:block;height:100%;background:#57e7ff;box-shadow:0 0 8px #57e7ff}
+
+.holo-map{height:clamp(105px,19vh,165px);margin-top:9px;position:relative;overflow:hidden;border:1px solid #1c6b83;background:radial-gradient(ellipse at 50% 65%,#0b4860aa,transparent 70%),linear-gradient(180deg,#061522,#02070d);perspective:420px;box-shadow:inset 0 0 22px #00cfff22}
+.holo-map:before{content:"";position:absolute;inset:-35% -10%;background-image:linear-gradient(#2edfff38 1px,transparent 1px),linear-gradient(90deg,#2edfff38 1px,transparent 1px);background-size:20px 20px;transform:rotateX(58deg) scale(1.25);transform-origin:center 70%;animation:mapDrift 7s linear infinite}
+@keyframes mapDrift{to{background-position:0 40px,40px 0}}
+.holo-map svg{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 0 4px #23dfff)}
+.map-route{fill:none;stroke:#5beaff;stroke-width:1.6;stroke-dasharray:5 4;animation:routeFlow 3s linear infinite}
+@keyframes routeFlow{to{stroke-dashoffset:-36}}
+.map-node{fill:#a5fff0;stroke:#3ceaff;stroke-width:1.5;transform-box:fill-box;transform-origin:center;animation:nodePulse 2s ease-in-out infinite alternate}
+.map-node:nth-of-type(2){animation-delay:.5s}.map-node:nth-of-type(3){animation-delay:1s}.map-node:nth-of-type(4){animation-delay:1.5s}
+@keyframes nodePulse{to{opacity:.35;transform:scale(.55)}}
+.map-caption{position:absolute;left:6px;bottom:5px;font-size:7px;letter-spacing:.12em;color:#69dff5;text-shadow:0 0 7px #00cfff}
+
+#terminal{grid-column:2;grid-row:1;display:flex;flex-direction:column}.termhead{color:#65f0c3;font-size:10px;border-bottom:1px solid #24556a;padding-bottom:7px}.logs{font-size:clamp(8px,1.3vw,12px);line-height:1.65;padding-top:8px;overflow:hidden;color:#a8cbd7}.logs span{display:block;white-space:nowrap;opacity:0;animation:log .18s forwards}@keyframes log{to{opacity:1}}
+#right{grid-column:3;grid-row:1}.radar{width:min(100%,180px);aspect-ratio:1;border:1px solid #2e9ab5;border-radius:50%;margin:12px auto;background:linear-gradient(90deg,transparent 49.5%,#2b8da5 50%,transparent 50.5%),linear-gradient(0deg,transparent 49.5%,#2b8da5 50%,transparent 50.5%),radial-gradient(circle,transparent 30%,#1b5367 30.5%,transparent 31%,transparent 60%,#1b5367 60.5%,transparent 61%);position:relative;overflow:hidden}.radar:after{content:"";position:absolute;inset:0;background:conic-gradient(from 0deg,transparent 0 78%,#3deaff66 98%,transparent);animation:spin 3s linear infinite;pointer-events:none}@keyframes spin{to{transform:rotate(360deg)}}
+.radar-dot{position:absolute;width:6px;height:6px;border-radius:50%;background:#79ffbd;box-shadow:0 0 7px 2px #52ffb8;z-index:2;opacity:0;animation:radarPing 5.2s ease-in-out infinite}
+.radar-dot:after{content:"";position:absolute;inset:-4px;border:1px solid #79ffbd;border-radius:50%;animation:radarRing 5.2s ease-out infinite}
+@keyframes radarPing{0%,8%,78%,100%{opacity:0;transform:scale(.55)}16%,62%{opacity:1;transform:scale(1)}70%{opacity:.35;transform:scale(.8)}}
+@keyframes radarRing{0%,12%{opacity:0;transform:scale(.4)}22%{opacity:.8}65%,100%{opacity:0;transform:scale(2.8)}}
+#keyboard{grid-column:1/4;grid-row:2;display:grid;grid-template-columns:repeat(14,1fr);gap:4px;align-content:center}.key{height:25px;border:1px solid #23617b;background:#081521;box-shadow:0 0 6px #168bba22;color:#8eeeff;text-align:center;font-size:9px;padding-top:6px;animation:keypulse 3s infinite alternate}@keyframes keypulse{to{border-color:#54eaff;box-shadow:0 0 9px #26bfff66}}
+#foot{grid-column:1/4;grid-row:3;display:flex;justify-content:space-between;font-size:9px;color:#64d8ef;align-items:center}
+#liveAlertCard{margin-top:12px;border:1px solid #9a552d;background:linear-gradient(110deg,#30150f99,#100a0a);padding:8px 7px;min-height:56px;box-shadow:0 0 12px #ff6a2830;position:relative;overflow:hidden}
+#liveAlertCard:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:#ff7848;box-shadow:0 0 10px #ff7848;animation:alertEdge 1s steps(2) infinite}
+@keyframes alertEdge{50%{opacity:.25}}
+#liveAlertTitle{font-size:8px;letter-spacing:.16em;color:#ff9b70;margin-bottom:5px}
+#liveAlertText{font-size:9px;line-height:1.45;color:#ffe0c5;min-height:25px}
+#liveAlertMeta{font-size:7px;color:#c58d72;margin-top:4px;letter-spacing:.1em}
+#flash{position:absolute;inset:0;background:white;opacity:0;z-index:8;pointer-events:none}
+#alerts{position:absolute;left:12px;bottom:12px;z-index:20;color:#ffcb72;font-size:10px;letter-spacing:.14em;text-shadow:0 0 10px #ff8b28;animation:alertPulse 1.8s infinite;pointer-events:none}
+@keyframes alertPulse{50%{opacity:.35}}
+#matrixToggle{position:absolute;right:280px;top:12px;z-index:20;background:#071725;border:1px solid #45c98b;color:#8cffbd;padding:10px 13px;font:11px monospace}
+#sound{position:absolute;right:150px;top:12px;z-index:20;background:#071725;border:1px solid #4bdcf4;color:#9cf4ff;padding:10px 13px;font:11px monospace}
+#replay{position:absolute;right:12px;top:12px;z-index:20;background:#071725;border:1px solid #4bdcf4;color:#9cf4ff;padding:10px 13px;font:11px monospace}
+@media(max-width:650px){#matrixToggle{right:210px;padding:8px 7px;font-size:9px}#sound{right:112px;padding:8px 7px;font-size:9px}#replay{padding:8px 7px;font-size:9px}#deck{grid-template-columns:18% 1fr 20%;height:78vh;padding:5px;gap:4px}.panel{padding:5px}.h{font-size:8px}.metric{font-size:7px}#keyboard{grid-template-columns:repeat(14,1fr)}.key{height:18px;font-size:7px;padding-top:4px}#foot{font-size:7px}}
+
+/* V19 ULTIMATE additions */
+#deck{grid-template-columns:20% 1fr 22%;grid-template-rows:1fr 125px 35px}
+.metric strong{float:right;color:#9cf4ff;font-weight:normal}
+.metric .bar i{transition:width .8s ease}
+#terminal{position:relative}
+#consoleInput{display:flex;gap:6px;align-items:center;margin-top:auto;padding-top:7px;border-top:1px solid #24556a;color:#65f0c3;font-size:10px}
+#consoleInput label{white-space:nowrap}
+#cmd{min-width:0;flex:1;background:#06111b;border:1px solid #28617a;color:#b9faff;font:10px monospace;padding:7px;outline:none}
+#cmd:focus{border-color:#64efff;box-shadow:0 0 8px #21cfff55}
+#runCmd{background:#092235;border:1px solid #3b9eb6;color:#a8f7ff;font:10px monospace;padding:7px}
+#quickStatus{display:flex;justify-content:space-between;gap:5px;margin-top:8px;font-size:8px;color:#75d8e9;letter-spacing:.08em}
+#quickStatus span{border:1px solid #1d5068;padding:5px;flex:1;text-align:center;background:#06121d}
+#settingsToggle{position:absolute;right:12px;top:52px;z-index:20;background:#071725;border:1px solid #b17cff;color:#d9b8ff;padding:9px 12px;font:10px monospace}
+#settings{position:absolute;right:12px;top:94px;width:min(270px,75vw);z-index:30;padding:12px;border:1px solid #9a72c9;background:#080d18f2;box-shadow:0 0 25px #8755c955;display:none}
+#settings.open{display:block}
+#settings .h{color:#d7b5ff;border-color:#7952a5}
+.settingRow{display:flex;justify-content:space-between;align-items:center;gap:8px;color:#b9dbe7;font-size:10px;margin:10px 0}
+.settingRow button{background:#101b2c;border:1px solid #5b91a8;color:#a8f5ff;padding:6px 9px;font:10px monospace}
+#settingsNote{font-size:8px;line-height:1.5;color:#88aebd;margin-top:10px}
+#activityFeed{margin-top:10px;border-top:1px solid #1c5269;padding-top:7px;font-size:8px;line-height:1.7;color:#82cbd9;max-height:68px;overflow:hidden}
+#activityFeed div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#right .radar{max-width:155px;margin:8px auto}
+#right .metric{margin:7px 0}.paused{animation-play-state:paused!important}.radar.paused:after,.radar.paused .radar-dot,.radar.paused .radar-dot:after{animation-play-state:paused!important}
+@media(max-width:650px){#settingsToggle{top:48px;right:8px;padding:7px;font-size:9px}#settings{top:84px;right:8px}#consoleInput{font-size:8px}#cmd{font-size:9px;padding:5px}#runCmd{font-size:9px;padding:5px}#quickStatus{font-size:7px}}
+
+
+#missionToggle{position:absolute;right:13px;top:50px;z-index:25;background:#071a25;border:1px solid #65eaff;color:#9cf5ff;padding:8px 11px;font:700 11px Consolas,monospace;letter-spacing:1px;border-radius:3px}
+#missionPanel{position:absolute;right:13px;top:88px;width:min(310px,calc(100vw - 26px));max-height:70vh;overflow:auto;z-index:30;background:rgba(3,12,22,.96);border:1px solid #54dff2;box-shadow:0 0 24px #18bde533,inset 0 0 18px #0b8da522;padding:13px;display:none}
+#missionPanel.open{display:block;animation:missionIn .22s ease-out}
+@keyframes missionIn{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:translateX(0)}}
+.missionTop{display:flex;justify-content:space-between;align-items:center;color:#8ef2ff;font-size:12px;font-weight:bold;letter-spacing:1.5px;margin-bottom:10px}
+.missionItem{border:1px solid #1b5260;background:#06131d;padding:9px;margin:8px 0}
+.missionItem strong{display:block;color:#b9f8ff;font-size:11px;letter-spacing:1px}
+.missionItem small{display:block;color:#79aab7;font-size:10px;margin:5px 0 8px}
+.missionTrack{height:5px;background:#102b36;overflow:hidden}
+.missionTrack i{display:block;height:100%;width:0;background:linear-gradient(90deg,#26bcd5,#75ffc4);transition:width .5s}
+.missionItem button{margin-top:8px;background:#092531;border:1px solid #3aaec0;color:#9af3ff;padding:5px 8px;font:10px Consolas,monospace}
+#missionNote{font-size:9px;color:#7295a0;margin-top:10px;line-height:1.5}
+@media(max-width:700px){#missionToggle{top:48px;right:8px}#missionPanel{top:84px;right:8px}}
+
+
+#privacyBadge{position:fixed;left:10px;bottom:8px;z-index:80;background:#06131ddd;border:1px solid #287c8d;color:#8cefff;padding:5px 8px;font:9px Consolas,monospace;letter-spacing:.5px;pointer-events:none}
+
+
+/* V22 iPhone portrait layout */
+@supports (height: 100svh) {
+  @media (max-width: 700px) and (orientation: portrait) {
+    html,body{height:auto;min-height:100%;overflow-x:hidden;overflow-y:auto;-webkit-text-size-adjust:100%;overscroll-behavior-y:contain}
+    #scene{position:relative;width:100%;height:auto;min-height:100svh;overflow:hidden;padding:0 0 34px}
+    #stars,#matrix,.scan{position:fixed;inset:0}
+    #intro{position:fixed}
+    #deck,#deck.show{
+      position:relative;left:auto;top:auto;width:calc(100% - 18px);height:auto;min-height:0;
+      margin:118px auto 16px;transform:none;opacity:0;display:grid;
+      grid-template-columns:minmax(0,1fr);grid-template-rows:auto;gap:9px;padding:8px;
+      animation:none;transform-origin:center; 
+    }
+    #deck.show{opacity:1;transform:none}
+    #deck .panel,#deck.show .panel{min-height:125px;opacity:1;transform:none}
+    #terminal{min-height:290px!important}
+    #keyboard{min-height:90px;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+    .key{height:30px;font-size:10px;padding-top:7px}
+    #foot{min-height:34px}
+    #left,#right{min-height:170px}
+    #right .radar{max-width:180px}
+    #matrixToggle,#sound,#replay,#settingsToggle,#missionToggle{
+      position:fixed;top:10px;right:auto;z-index:90;min-height:36px;
+      padding:8px 7px;font-size:9px;white-space:nowrap
+    }
+    #matrixToggle{left:8px}
+    #sound{left:calc(25% + 1px)}
+    #replay{left:calc(50% + 1px)}
+    #settingsToggle{left:calc(75% + 1px);top:10px}
+    #missionToggle{left:8px;top:54px}
+    #settings{position:fixed;top:98px;right:8px;width:min(290px,calc(100vw - 16px));max-height:65svh;overflow:auto;z-index:100}
+    #missionPanel{position:fixed;top:98px;right:8px;width:min(310px,calc(100vw - 16px));max-height:65svh;z-index:101}
+    #privacyBadge{position:fixed;bottom:env(safe-area-inset-bottom,8px);left:8px;font-size:8px}
+    .h{font-size:10px}
+    .metric{font-size:10px}
+    #consoleInput{font-size:10px}
+    #cmd{font-size:16px;min-height:36px}
+    #runCmd{min-height:36px}
+  }
+}
+
+</style>
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" content="#020812">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="CYBER-X">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+
+</head><body><main id="scene"><div id="stars"></div><canvas id="matrix" aria-hidden="true"></canvas><div id="boot"></div><div id="intro"><div class="mark">CYBER-X<small>INITIALIZING COMMAND ENVIRONMENT</small></div></div><div id="beam"></div><section id="deck">
+<aside class="panel"><div class="h">SYSTEM RESOURCES</div><div class="metric">CPU <strong id="cpuVal">34%</strong><div class="bar"><i id="cpuBar" style="width:34%"></i></div></div><div class="metric">MEMORY <strong id="memVal">62%</strong><div class="bar"><i id="memBar" style="width:62%"></i></div></div><div class="metric">CORE TEMP <strong id="tempVal">41°</strong><div class="bar"><i id="tempBar" style="width:41%"></i></div></div><div class="h" style="margin-top:20px">BOOT LOG</div><div class="metric">KERNEL READY</div><div class="metric">MODULES ONLINE</div><div class="metric">LOCAL MODE</div><div class="h" style="margin-top:14px">HOLOGRAM MAP // SIM</div><div class="holo-map"><svg viewBox="0 0 220 130" preserveAspectRatio="none" aria-label="Simulated hologram map"><path class="map-route" d="M18 96 L53 73 L82 82 L112 42 L146 55 L183 22 M53 73 L69 32 L112 42 M82 82 L102 112 L146 55 L190 88"/><path class="map-route" d="M18 96 L102 112 L190 88" style="animation-delay:-1.4s;opacity:.5"/><circle class="map-node" cx="18" cy="96" r="3"/><circle class="map-node" cx="69" cy="32" r="3"/><circle class="map-node" cx="112" cy="42" r="3.5"/><circle class="map-node" cx="146" cy="55" r="3"/><circle class="map-node" cx="183" cy="22" r="3"/><circle class="map-node" cx="190" cy="88" r="3"/></svg><span class="map-caption">SECTOR GRID // LOCAL SIMULATION</span></div><div class="h" style="margin-top:12px">ACTIVITY STREAM</div><div id="activityFeed"><div>22:04:01 // HOLO GRID READY</div><div>22:04:02 // VISUAL NODE SYNC</div><div>22:04:03 // LOCAL SIM ACTIVE</div></div></aside>
+<section class="panel" id="terminal"><div class="termhead">root@cyber-x:~# LIVE SYSTEM CONSOLE</div><div class="logs" id="logs"></div><form id="consoleInput"><label>cyber-x&gt;</label><input id="cmd" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="type help and press enter"><button id="runCmd" type="submit">RUN</button></form></section>
+<aside class="panel" id="right"><div class="h">THREAT RADAR // SIM</div><div class="radar"><i class="radar-dot" style="left:27%;top:32%;animation-delay:0s"></i><i class="radar-dot" style="left:68%;top:24%;animation-delay:.7s"></i><i class="radar-dot" style="left:73%;top:65%;animation-delay:1.4s"></i><i class="radar-dot" style="left:39%;top:76%;animation-delay:2.1s"></i><i class="radar-dot" style="left:51%;top:43%;animation-delay:2.8s"></i><i class="radar-dot" style="left:19%;top:61%;animation-delay:3.5s"></i></div><div class="metric">SIGNAL: <strong>STABLE</strong></div><div class="metric">NODES: <strong id="nodeCount">08</strong></div><div class="metric">MODE: <strong>OFFLINE</strong></div><div id="quickStatus"><span>LINK<br>LOCAL</span><span>CORE<br>READY</span></div><div id="liveAlertCard"><div id="liveAlertTitle">LIVE ALERT // SIM</div><div id="liveAlertText">MONITORING VISUAL CHANNELS...</div><div id="liveAlertMeta">LOCAL SIMULATION // NO NETWORK SCAN</div></div></aside>
+<div class="panel" id="keyboard"></div><footer id="foot"><span>CYBER-X // COMMAND DECK</span><span>SECURE LOCAL SIMULATION</span><span id="clock">00:00:00</span></footer></section><div class="scan"></div><div id="flash"></div><div id="alerts" aria-live="polite">SYSTEM BOOT SEQUENCE</div><button id="matrixToggle">MATRIX: ON</button><button id="sound">SOUND: ON</button><button id="replay">REPLAY INTRO ↻</button><button id="settingsToggle">CONTROL ▣</button><section id="settings"><div class="h">COMMAND SETTINGS</div><div class="settingRow"><span>MATRIX RAIN</span><button data-setting="matrix">TOGGLE</button></div><div class="settingRow"><span>SOUND FX</span><button data-setting="sound">TOGGLE</button></div><div class="settingRow"><span>RADAR PULSE</span><button data-setting="radar">TOGGLE</button></div><div class="settingRow"><span>ALERT FEED</span><button data-setting="alerts">TOGGLE</button></div><div id="settingsNote">LOCAL VISUAL CONTROLS // SIMULATION ONLY</div></section>
+<button id="missionToggle">MISSION CONTROL ▣</button>
+<section id="missionPanel" aria-label="Mission Control">
+  <div class="missionTop"><span>MISSION CONTROL</span><span id="missionState">3 ACTIVE</span></div>
+  <div class="missionItem"><strong>01 // RADAR CALIBRATION</strong><small>Synchronize the visual radar pulse.</small><div class="missionTrack"><i id="mProg1"></i></div><button data-mission="1">ADVANCE</button></div>
+  <div class="missionItem"><strong>02 // HOLOGRID SYNC</strong><small>Stabilize the holographic map display.</small><div class="missionTrack"><i id="mProg2"></i></div><button data-mission="2">ADVANCE</button></div>
+  <div class="missionItem"><strong>03 // ALERT CHANNEL</strong><small>Verify the simulated alert stream.</small><div class="missionTrack"><i id="mProg3"></i></div><button data-mission="3">ADVANCE</button></div>
+  <div id="missionNote">TRAINING SCENARIO // LOCAL VISUAL SIMULATION ONLY. NO DEVICE OR NETWORK SCANNING.</div>
+</section>
+
+</main>
+<script>
+// Decorative Matrix-style code rain. This is purely visual and runs locally.
+const matrixCanvas=document.getElementById('matrix'), matrixCtx=matrixCanvas.getContext('2d');
+let matrixWidth=0,matrixHeight=0,matrixDrops=[],matrixFrame=0,matrixEnabled=true;
+const matrixChars='アカサタナハマヤラワ012345789ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+function resizeMatrix(){const dpr=Math.min(window.devicePixelRatio||1,2);matrixWidth=window.innerWidth;matrixHeight=window.innerHeight;matrixCanvas.width=Math.floor(matrixWidth*dpr);matrixCanvas.height=Math.floor(matrixHeight*dpr);matrixCtx.setTransform(dpr,0,0,dpr,0,0);const cols=Math.ceil(matrixWidth/18);matrixDrops=Array.from({length:cols},()=>Math.random()*-matrixHeight/18);}
+function drawMatrix(){if(!matrixEnabled)return;matrixCtx.fillStyle='rgba(1,5,8,0.12)';matrixCtx.fillRect(0,0,matrixWidth,matrixHeight);matrixCtx.font='13px monospace';for(let i=0;i<matrixDrops.length;i++){const ch=matrixChars[Math.floor(Math.random()*matrixChars.length)];const y=matrixDrops[i]*18;matrixCtx.fillStyle=Math.random()>.965?'#d7ffe8':'#39e98b';matrixCtx.fillText(ch,i*18,y);if(y>matrixHeight&&Math.random()>.975)matrixDrops[i]=0;matrixDrops[i]+=.65+Math.random()*.55;}matrixFrame=requestAnimationFrame(drawMatrix);}
+resizeMatrix();drawMatrix();window.addEventListener('resize',resizeMatrix);
+
+const bootLines=['[  OK  ] firmware interface initialized','[  OK  ] loading visual kernel modules','[  OK  ] calibrating holographic display','[  OK  ] establishing local simulation','[  OK  ] rendering command environment','[  OK  ] all systems nominal'];
+const boot=document.getElementById('boot'),deck=document.getElementById('deck'),intro=document.getElementById('intro'),logs=document.getElementById('logs'),flash=document.getElementById('flash');
+const logLines=['Initializing CYBER-X command interface...','Loading virtual system modules ........ OK','Mounting local environment ........... OK','Calibrating radar visualization ...... OK','Establishing encrypted display link ... OK','Telemetry simulator ................. ACTIVE','Network interface ................... OFFLINE','All visual subsystems ready.','root@cyber-x:~# _'];
+let timers=[], typeTimers=[], audioCtx=null, soundOn=true, audioUnlocked=false;
+function playTone(freq,duration,vol){if(!soundOn||!audioCtx||audioCtx.state!=='running')return;try{const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type='sine';o.frequency.value=freq;g.gain.value=vol;o.connect(g);g.connect(audioCtx.destination);const end=audioCtx.currentTime+duration;o.start();g.gain.exponentialRampToValueAtTime(.001,end);o.stop(end)}catch(e){}}
+function tone(freq=620,duration=.08,vol=.035){if(!soundOn)return;try{audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==='running'){playTone(freq,duration,vol);}else if(audioUnlocked){audioCtx.resume().then(()=>playTone(freq,duration,vol)).catch(()=>{});}}catch(e){}}
+
+const simulatedAlerts=[
+ {level:'INFO',text:'HOLOGRAM GRID SYNCHRONIZED',meta:'VISUAL ENGINE // NOMINAL'},
+ {level:'WARNING',text:'UNKNOWN PING SIGNATURE DETECTED',meta:'RADAR ECHO // SIMULATED'},
+ {level:'INFO',text:'SECTOR ROUTE UPDATED',meta:'MAP CORE // LOCAL SIM'},
+ {level:'CRITICAL',text:'ANOMALOUS SIGNAL SPIKE',meta:'THREAT FEED // SIMULATED'},
+ {level:'INFO',text:'ALL DISPLAY NODES RESPONDING',meta:'COMMAND DECK // ONLINE'},
+ {level:'WARNING',text:'PERIMETER ACTIVITY RISING',meta:'RADAR FEED // SIMULATED'}
+];
+let alertIndex=0;
+function rotateAlert(){
+ const a=simulatedAlerts[alertIndex++%simulatedAlerts.length];
+ const card=document.getElementById('liveAlertCard');
+ document.getElementById('liveAlertTitle').textContent='LIVE ALERT // '+a.level;
+ document.getElementById('liveAlertText').textContent=a.text;
+ document.getElementById('liveAlertMeta').textContent=a.meta+' // LOCAL SIMULATION';
+ card.style.borderColor=a.level==='CRITICAL'?'#ff4c54':a.level==='WARNING'?'#b97836':'#287d91';
+ card.style.boxShadow=a.level==='CRITICAL'?'0 0 16px #ff394455':'0 0 12px #ff6a2830';
+ document.getElementById('liveAlertTitle').style.color=a.level==='CRITICAL'?'#ff6c78':a.level==='WARNING'?'#ffc078':'#78eaff';
+}
+rotateAlert();setInterval(rotateAlert,4200);
+function start(){timers.forEach(clearTimeout);typeTimers.forEach(clearInterval);timers=[];typeTimers=[];boot.innerHTML='';logs.innerHTML='';deck.classList.remove('show');document.getElementById('scene').classList.add('cameraMove');document.getElementById('alerts').textContent='INITIALIZING // PLEASE WAIT';intro.style.opacity='1';flash.style.opacity='0';
+bootLines.forEach((s,i)=>{let d=document.createElement('div');d.textContent=s;boot.append(d);timers.push(setTimeout(()=>{d.style.opacity='1';tone(440+i*55,.06)},1900+i*520))});
+timers.push(setTimeout(()=>{intro.style.opacity='0'},4650));
+timers.push(setTimeout(()=>{deck.classList.add('show');tone(180,.5,.06);document.getElementById('alerts').textContent='ALL VISUAL SYSTEMS ONLINE'},5350));
+logLines.forEach((s,i)=>{let d=document.createElement('span');d.textContent='';logs.append(d);timers.push(setTimeout(()=>{let n=0;let typer=setInterval(()=>{d.textContent=s.slice(0,n++);if(n%5===0)tone(760,.025,.012);if(n>s.length){clearInterval(typer);}},24);typeTimers.push(typer)},6500+i*650))});
+timers.push(setTimeout(()=>{flash.style.transition='opacity .18s';flash.style.opacity='.22';setTimeout(()=>flash.style.opacity='0',180)},9000));}
+const keys='1234567890QWERTYUIOPASDFGHJKLZXCVBNM<>/?'.split('').concat(['BKSP','ENTER']);const kb=document.getElementById('keyboard');keys.forEach(k=>{let e=document.createElement('div');e.className='key';e.textContent=k;kb.append(e)});function tick(){document.getElementById('clock').textContent=new Date().toLocaleTimeString()}setInterval(tick,1000);tick();document.getElementById('replay').addEventListener('click',start);intro.addEventListener('click',start);
+document.getElementById('matrixToggle').addEventListener('click',()=>{matrixEnabled=!matrixEnabled;matrixCanvas.classList.toggle('off',!matrixEnabled);document.getElementById('matrixToggle').textContent='MATRIX: '+(matrixEnabled?'ON':'OFF');if(matrixEnabled){cancelAnimationFrame(matrixFrame);matrixCtx.clearRect(0,0,matrixWidth,matrixHeight);drawMatrix();}else{cancelAnimationFrame(matrixFrame);}});
+// Audio starts enabled; the button lets you mute or re-enable it.
+document.getElementById('sound').addEventListener('click',()=>{soundOn=!soundOn;document.getElementById('sound').textContent='SOUND: '+(soundOn?'ON':'OFF');if(soundOn){tone(880,.12,.045);}});
+// The first tap anywhere unlocks Web Audio; after that, sounds play automatically.
+document.addEventListener('pointerdown',()=>{if(audioUnlocked)return;audioUnlocked=true;try{audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();audioCtx.resume().then(()=>{if(soundOn)playTone(880,.12,.045);}).catch(()=>{});}catch(e){}},{once:true});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&audioUnlocked&&audioCtx&&audioCtx.state==='suspended')audioCtx.resume().catch(()=>{});});
+
+// V19 live-looking resource gauges are generated locally; they are not device telemetry.
+function updateResources(){const cpu=22+Math.floor(Math.random()*58),mem=48+Math.floor(Math.random()*24),temp=35+Math.floor(Math.random()*18);[['cpu',cpu],['mem',mem],['temp',temp]].forEach(([id,v])=>{document.getElementById(id+'Val').textContent=v+(id==='temp'?'°':'%');document.getElementById(id+'Bar').style.width=v+'%';});document.getElementById('nodeCount').textContent=String(5+Math.floor(Math.random()*8)).padStart(2,'0');}
+setInterval(updateResources,2200);
+const feed=document.getElementById('activityFeed');const feedEvents=['HOLOGRAM ROUTE REFRESHED','RADAR ECHO VISUALIZED','DISPLAY NODE SYNCHRONIZED','MATRIX STREAM RUNNING','LOCAL CONSOLE READY','ALERT CHANNEL ROTATED','SIMULATION HEARTBEAT OK'];
+function addFeed(){const d=document.createElement('div');d.textContent=new Date().toLocaleTimeString()+' // '+feedEvents[Math.floor(Math.random()*feedEvents.length)];feed.prepend(d);while(feed.children.length>4)feed.lastChild.remove();}setInterval(addFeed,3100);
+// Local demo command interpreter; no shell, network, or device access.
+const cmd=document.getElementById('cmd'),consoleForm=document.getElementById('consoleInput');
+function runCommand(raw){const c=raw.trim().toLowerCase();if(!c)return;const out=document.createElement('span');out.style.opacity='1';out.style.color='#75f4c5';out.textContent='cyber-x> '+raw;logs.append(out);const result=document.createElement('span');result.style.opacity='1';result.style.color='#b9d8e2';const responses={help:'COMMANDS: help | status | radar | map | matrix | alerts | clear',status:'CORE READY // LINK LOCAL // ALL VALUES SIMULATED',radar:'RADAR VISUALIZER ACTIVE // NO NETWORK SCAN',map:'HOLOGRAM GRID ONLINE // LOCAL DEMO',matrix:'MATRIX VISUAL EFFECT: '+(matrixEnabled?'ON':'OFF'),alerts:'ALERT STREAM ACTIVE // SIMULATED EVENTS ONLY'};if(c==='clear'){logs.innerHTML='';return;}if(c==='matrix'){document.getElementById('matrixToggle').click();result.textContent='MATRIX EFFECT '+(matrixEnabled?'ENABLED':'DISABLED');}else if(c==='alerts'){result.textContent=responses.alerts;}else{result.textContent=responses[c]||'UNKNOWN COMMAND // TYPE help';}logs.append(result);logs.scrollTop=logs.scrollHeight;}
+consoleForm.addEventListener('submit',e=>{e.preventDefault();runCommand(cmd.value);cmd.value='';tone(680,.05,.02);});
+// Virtual deck keys now type into the demo command field; ENTER executes it.
+kb.addEventListener('click',e=>{const key=e.target.closest('.key');if(!key)return;const value=key.textContent;if(value==='ENTER'){consoleForm.requestSubmit();return;}if(value==='BKSP'){cmd.value=cmd.value.slice(0,-1);return;}cmd.value+=value;cmd.focus();});
+const settings=document.getElementById('settings');document.getElementById('settingsToggle').addEventListener('click',()=>settings.classList.toggle('open'));
+settings.addEventListener('click',e=>{const b=e.target.closest('button[data-setting]');if(!b)return;const k=b.dataset.setting;if(k==='matrix')document.getElementById('matrixToggle').click();if(k==='sound')document.getElementById('sound').click();if(k==='radar')document.querySelector('.radar').classList.toggle('paused');if(k==='alerts')document.getElementById('liveAlertCard').classList.toggle('paused');});
+
+
+// Mission Control: local training objectives only; no external requests.
+const missionPanel=document.getElementById('missionPanel');
+document.getElementById('missionToggle').addEventListener('click',()=>missionPanel.classList.toggle('open'));
+const missionProgress=[0,0,0];
+missionPanel.addEventListener('click',e=>{
+  const b=e.target.closest('button[data-mission]');
+  if(!b)return;
+  const n=Number(b.dataset.mission)-1;
+  missionProgress[n]=Math.min(100,missionProgress[n]+25);
+  document.getElementById('mProg'+(n+1)).style.width=missionProgress[n]+'%';
+  b.textContent=missionProgress[n]===100?'COMPLETE':'ADVANCE';
+  const done=missionProgress.filter(v=>v===100).length;
+  document.getElementById('missionState').textContent=(3-done)+' ACTIVE';
+  if(done===3){document.getElementById('missionState').textContent='ALL COMPLETE';}
+  if(typeof tone==='function')tone(520+n*110,.07,.018);
+});
+
+start();
+</script></main>
+<div id="privacyBadge">LOCAL DEMO · LOCATION NOT ACCESSED</div>
+
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+}
+</script>
+</body></html>

@@ -1,0 +1,11 @@
+{
+  "name": "CYBER-X Ultimate — iPhone Edition",
+  "short_name": "CYBER-X",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#020812",
+  "theme_color": "#020812",
+  "description": "Offline cinematic command dashboard demo."
+}

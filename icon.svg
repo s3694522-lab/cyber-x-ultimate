@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<rect width="512" height="512" rx="72" fill="#020812"/>
+<path d="M70 110H442V402H70Z" fill="none" stroke="#55eaff" stroke-width="12"/>
+<path d="M110 160H402M110 210H330M110 260H380M110 310H290M110 360H350" stroke="#65ffbf" stroke-width="10" opacity=".8"/>
+<circle cx="382" cy="210" r="20" fill="#ff425e"/><circle cx="350" cy="310" r="14" fill="#65ffbf"/>
+<text x="256" y="465" font-family="monospace" font-size="44" text-anchor="middle" fill="#aaf7ff">CYBER-X</text>
+</svg>
